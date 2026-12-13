@@ -12,3 +12,4 @@ bench/results/
 eval/cases/private/
 eval/results/
 eval/ab/results/
+.herdr-evidence/
