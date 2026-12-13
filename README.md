@@ -7,8 +7,8 @@
 Pi Veto reviews tool calls from the [Pi](https://pi.dev) coding agent. It lets routine calls run, asks you about calls that need approval, and blocks calls that cross a rule or policy limit. It uses up to three stages, inspired by [Claude Code's auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode).
 
 ```bash
-pi install git:github.com/killianmiles27/pi-veto
-# or pin to a tagged release:
+pi install npm:pi-veto
+# or straight from GitHub, optionally pinned to a tagged release:
 pi install git:github.com/killianmiles27/pi-veto#v0.7.0
 ```
 
@@ -110,10 +110,10 @@ Current 4-question Auto Modes holdout (Jev 1.14 through OpenRouter + DeepSeek v4
 ## Install
 
 ```bash
-pi install git:github.com/killianmiles27/pi-veto
+pi install npm:pi-veto
 ```
 
-From a checkout, run `pi install .` in the repository folder. An existing installation can keep using its current extension path and configuration file. If you change install sources, remove the old source so Pi loads the extension once.
+The package is [`pi-veto` on npm](https://www.npmjs.com/package/pi-veto). To install from GitHub instead, use `pi install git:github.com/killianmiles27/pi-veto`, or add `#v0.7.0` to pin a tagged release. From a checkout, run `pi install .` in the repository folder. An existing installation can keep using its current extension path and configuration file. If you change install sources, remove the old source so Pi loads the extension once.
 
 That is all the default needs: stages 1 and 3, with the session's own model as stage 3. See [stage 3](#stage-3-the-chat-decider) for what that costs, [Using all three stages](#using-all-three-stages) to add a classifier, and [Configuration](#configuration) for every key.
 
@@ -121,7 +121,7 @@ In a session, `/veto status` shows the mode, decision model, and rule and decisi
 
 ## Native Windows
 
-Use native Pi with Git for Windows installed in its standard location. Install it with `pi install git:github.com/killianmiles27/pi-veto`. The extension contains no bundled Pi executable, model, API key, or machine-specific configuration.
+Use native Pi with Git for Windows installed in its standard location. Install it with `pi install npm:pi-veto`. The extension contains no bundled Pi executable, model, API key, or machine-specific configuration.
 
 - `/mode` opens the Safe/Autonomous/YOLO picker; `/mode safe`, `/mode autonomous` and `/mode yolo` switch directly, and `/mode auto` still means safe. **Alt+M** cycles the three. The status shows `AUTO SAFE`, `AUTONOMOUS` or `YOLO`.
 - Auto Mode Safe applies the guard and asks only about what stays unresolved; Auto Mode Autonomous never asks. YOLO bypasses this extension's checks and stops its local classifier process. Other host permissions still apply. Switching is session-only: a new session restores `mode` from your configuration (`safe` by default), or YOLO when `enabled` is `false`.
